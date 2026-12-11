@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Felices 15 Años, Alejita! ✨</title>
+  <!-- Fuentes de Google para darle estilo elegante y de carta a mano -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Librería ligera para el confeti al abrir la carta y ganar -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fondo de estrellas sutiles -->
+  <div class="stars"></div>
+
+  <!-- SECCIÓN 1: PORTADA / HERO -->
+  <header class="hero">
+    <span class="badge">✨ 15 Años de Luz ✨</span>
+    <h1>¡Feliz Cumpleaños,<br><span class="highlight">Alejita</span>!</h1>
+    <p class="subtitle">Un pequeño detalle digital hecho especialmente para ti, para que lo guardes siempre.</p>
+    <div class="scroll-indicator">
+      <span>Desliza despacio</span>
+      <div class="arrow">↓</div>
+    </div>
+  </header>
+
+  <!-- SECCIÓN 2: FOTO POLAROID Y FRASE ESPECIAL -->
+  <section class="photo-section">
+    <div class="polaroid" id="polaroidCard">
+      <div class="photo-frame">
+        <!-- REEMPLAZA 'alejita.jpg' POR EL NOMBRE DE SU FOTO EN TU REPO -->
+        <img src="alejita.jpg" alt="Alejita" onerror="this.src='https://via.placeholder.com/300x350/0f1c3f/60a5fa?text=Foto+de+Alejita'">
+      </div>
+      <p class="polaroid-caption">Alejandra • XV Años 💙</p>
+    </div>
+
+    <blockquote class="quote-box">
+      <p>"Que esa misma luz y alegría con la que sirves en el altar ilumine cada paso de esta nueva etapa de tu vida. ¡Nunca dejes de brillar!"</p>
+    </blockquote>
+  </section>
+
+  <!-- SECCIÓN 3: LA CARTITA ANIMADA -->
+  <section class="letter-section">
+    <h2>Tengo algo escrito para ti...</h2>
+    <p class="instruction">Toca el sello dorado para abrir el sobre</p>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="seal" id="openBtn">XV</div>
+      </div>
+    </div>
+
+    <!-- Hoja desplegable de la carta -->
+    <div class="letter-paper hidden" id="letterPaper">
+      <div class="letter-header">Para Alejita 💙</div>
+      <div class="letter-body" id="typewriterText">
+        <!-- El texto se escribirá automáticamente desde script.js -->
+      </div>
+      <div class="letter-footer">Con mucho cariño, tu amigo secreto ✨</div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: MINIJUEGO ¿QUIÉN HIZO ESTO? -->
+  <section class="game-section">
+    <h2>¿Sabes quién programó esto? 🕵️‍♂️</h2>
+    <p class="instruction">Toca cada tarjeta para descubrir una pista</p>
+
+    <div class="clues-grid">
+      <div class="clue-card" onclick="this.classList.toggle('flipped')">
+        <div class="clue-inner">
+          <div class="clue-front">Pista #1 🔍</div>
+          <div class="clue-back">Nos vemos seguido en la parroquia, aunque hoy cambié el altar por líneas de código.</div>
+        </div>
+      </div>
+
+      <div class="clue-card" onclick="this.classList.toggle('flipped')">
+        <div class="clue-inner">
+          <div class="clue-front">Pista #2 💻</div>
+          <div class="clue-back">Me la paso entre pantallas, programación y siempre inventando algo distinto.</div>
+        </div>
+      </div>
+
+      <div class="clue-card" onclick="this.classList.toggle('flipped')">
+        <div class="clue-inner">
+          <div class="clue-front">Pista #3 ⛪</div>
+          <div class="clue-back">En la pastoral juvenil todos me conocen por un apodo muy particular...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reto de adivinar el apodo -->
+    <div class="guess-box" id="guessBox">
+      <label for="nicknameInput">Escribe el apodo con el que me dicen en la pastoral juvenil:</label>
+      <div class="input-group">
+        <input type="text" id="nicknameInput" placeholder="Escribe aquí el apodo..." autocomplete="off" />
+        <button id="checkBtn">Adivinar</button>
+      </div>
+      <p class="feedback-msg" id="feedbackMsg"></p>
+    </div>
+
+    <!-- Tarjeta final revelada al acertar -->
+    <div class="reveal-card hidden" id="revealCard">
+      <div class="reveal-badge">¡Adivinaste! 🎉</div>
+      <h3>¡Sí, soy yo, <span class="highlight">Julián (Bucaro)</span>!</h3>
+      <p>Quería darte un regalo diferente por tus 15 años que pudieras abrir desde tu cel cuando quieras. ¡Espero que te haya gustado mucho, Alejita!</p>
+      
+      <!-- OPCIONAL: Cambia 573000000000 por tu número de WhatsApp con indicativo -->
+      <a href="https://wa.me/573000000000?text=¡Hola%20Bucaro!%20Acabo%20de%20ver%20la%20página%20de%20mis%2015%20años,%20me%20encantó%20💙✨" target="_blank" class="whatsapp-btn">
+        Escribirle a Bucaro 💬
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Hecho con código y aprecio • 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
