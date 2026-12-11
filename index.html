@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felices 15, Alejita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="cielo" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <p class="fecha-tag">15 años</p>
+    <h1>Feliz cumpleaños, <span class="nombre">Alejita</span></h1>
+    <p class="subtitulo">Un detalle sencillo hecho para que lo tengas siempre contigo.</p>
+    <div class="bajar">
+      <span>Desliza hacia abajo</span>
+    </div>
+  </header>
+
+  <section class="bloque-foto">
+    <div class="polaroid">
+      <div class="marco-foto">
+        <img src="alejita.jpg" alt="Alejita" onerror="this.style.display='none'">
+      </div>
+      <p class="texto-polaroid">Alejandra • XV</p>
+    </div>
+
+    <blockquote class="frase">
+      <p>“Que esa misma luz y tranquilidad con la que sirves en el altar te acompañen siempre en esta nueva etapa de tu vida.”</p>
+    </blockquote>
+  </section>
+
+  <section class="bloque-carta">
+    <h2>Te dejé una carta aquí</h2>
+    <p class="indicacion">Toca el sobre para abrirla</p>
+
+    <div class="contenedor-sobre">
+      <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir carta">
+        <div class="solapa"></div>
+        <div class="cuerpo-sobre"></div>
+        <div class="sello">XV</div>
+      </div>
+    </div>
+
+    <div class="hoja-carta oculto" id="hojaCarta">
+      <div class="encabezado-carta">Para Alejita,</div>
+      <div class="cuerpo-carta" id="textoMaquina"></div>
+      <div class="firma-carta">Con mucho aprecio</div>
+    </div>
+  </section>
+
+  <section class="bloque-juego">
+    <h2>¿Sabes quién hizo esto?</h2>
+    <p class="indicacion">Toca cada cuadro para ver una pista</p>
+
+    <div class="lista-pistas">
+      <div class="tarjeta-pista" onclick="this.classList.toggle('volteada')">
+        <div class="pista-interna">
+          <div class="pista-frente">Pista 1</div>
+          <div class="pista-atras">Nos vemos seguido en la parroquia y compartimos servicio allá.</div>
+        </div>
+      </div>
+
+      <div class="tarjeta-pista" onclick="this.classList.toggle('volteada')">
+        <div class="pista-interna">
+          <div class="pista-frente">Pista 2</div>
+          <div class="pista-atras">Hoy quise darte un detalle diferente que pudieras abrir desde tu cel.</div>
+        </div>
+      </div>
+
+      <div class="tarjeta-pista" onclick="this.classList.toggle('volteada')">
+        <div class="pista-interna">
+          <div class="pista-frente">Pista 3</div>
+          <div class="pista-atras">En la pastoral juvenil todos me conocen por un apodo...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caja-adivinar" id="cajaAdivinar">
+      <label for="inputApodo">Escribe el apodo con el que me dicen en la pastoral juvenil:</label>
+      <div class="grupo-input">
+        <input type="text" id="inputApodo" placeholder="Escribe el apodo..." autocomplete="off" />
+        <button id="btnComprobar" type="button">Probar</button>
+      </div>
+      <p class="mensaje-pista" id="mensajePista"></p>
+    </div>
+
+    <!-- Solo se muestra cuando adivina "Bucaro" -->
+    <div class="tarjeta-final oculto" id="tarjetaFinal">
+      <h3>¡Sí, soy yo, Julián (Bucaro)!</h3>
+      <p>Quería darte algo especial por tus 15 años que pudieras guardar siempre. ¡Espero que te haya gustado mucho, Alejita!</p>
+
+      <div class="polaroid polaroid-recuerdo">
+        <div class="marco-foto">
+          <!-- REEMPLAZA 'nosotros.jpg' POR LA FOTO DE LOS DOS EN TU REPO -->
+          <img src="nosotros.jpg" alt="Nosotros" onerror="this.style.display='none'">
+        </div>
+        <p class="texto-polaroid">Un recuerdo juntos ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Para la mejor personita que he conocido en mi vida ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
